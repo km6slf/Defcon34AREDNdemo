@@ -8,16 +8,38 @@ Comprehensive reference guide for the **RAG-Enabled Terminal Agent (`local_agent
 
 Your terminal environment includes a **Retrieval-Augmented Generation (RAG) Engine** designed for off-grid operations at DEF CON 34. It automatically indexes and retrieves technical documentation and python source code before executing instructions or answering queries.
 
-### 💡 Execution Commands
-* **Interactive RAG Shell (Recommended)**:
-  ```bash
-  local_agent --model qwen2.5-coder:14b --chat
-  ```
-  *(Displays `📖 Indexed XX codebase documentation chunks for instant RAG retrieval` on startup)*
+### ⚡ Enabling & Testing `local_agent` Demo Launch
 
+Because `local_agent` relies on the local Ollama LLM backend to run inference, **Ollama must be started before launching `local_agent`**.
+
+#### Step 1: Start Ollama Backend (Required Pre-requisite)
+```bash
+bash /home/bill/aredn_pirate_demo/start_ollama.sh
+```
+
+#### Step 2: Launch `local_agent` Interactive Shell
+```bash
+local_agent --model qwen2.5-coder:14b --chat
+```
+*(Displays `📖 Indexed XX codebase documentation chunks for instant RAG retrieval` on startup)*
+
+#### Step 3: Prompt the Agent to Start Demo Stack
+Inside the `Agentic-AI>` prompt, type:
+> `"Please start up all demo services and ComfyUI"`
+
+`local_agent` will retrieve [`service_startup_runbook.md`](file:///home/bill/aredn_pirate_demo/docs/service_startup_runbook.md) from its RAG knowledge base and execute the startup scripts.
+
+---
+
+### 💡 Additional Execution Commands
 * **Single Task Query**:
   ```bash
   local_agent --model qwen2.5-coder:14b "how is the QSL card layout defined in card_generator.py?"
+  ```
+
+* **One-Line Master Terminal Startup (Without RAG Agent)**:
+  ```bash
+  bash /home/bill/aredn_pirate_demo/start_ollama.sh && bash /home/bill/aredn_pirate_demo/start_comfyui.sh && bash /home/bill/aredn_pirate_demo/start_services.sh
   ```
 
 ### 🧠 RAG Indexing & Knowledge Base
