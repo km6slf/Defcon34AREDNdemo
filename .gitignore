@@ -1,0 +1,72 @@
+# === Python Standard ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv/
+env.bak/
+venv.bak/
+
+# === Large Models & Weights (>100MB) ===
+*.pt
+*.safetensors
+*.bin
+*.onnx
+*.engine
+yolov8n.pt
+models/
+
+# === Databases & Heavy Data Files ===
+*.db
+*.sqlite
+*.sqlite3
+fcc_amateur.db
+fcc_db/*.db
+
+# === Temporary Files & Recorded Audio ===
+/tmp/
+*.wav
+*.mp3
+*.ogg
+
+# === Generated Card Outputs (Runtime Artifacts) ===
+static/cards/*
+!static/cards/.gitkeep
+web/cards/*
+!web/cards/.gitkeep
+
+# === Local Hardware & Environment Configs ===
+config.json
+.env
+.env.local
+
+# === IDE & OS Junk ===
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

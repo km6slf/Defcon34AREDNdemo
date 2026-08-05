@@ -1,0 +1,8 @@
+{
+  "camera_ip": "192.168.8.134",
+  "camera_port": 8080,
+  "camera_path": "/video",
+  "audio_source_type": "usb_mic",
+  "usb_mic_device": "plughw:S3,0",
+  "camera_audio_path": "/audio.wav"
+}

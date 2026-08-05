@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏴‍☠️ AREDN Pirate Mesh Kiosk | DEF CON 34</title>
+    <style>
+        :root {
+            --bg-color: #0b0a12;
+            --panel-bg: rgba(22, 20, 38, 0.88);
+            --border-gold: #f6c177;
+            --accent-cyan: #9ccfd8;
+            --text-main: #e0def4;
+            --pirate-red: #eb6f92;
+            --pirate-green: #31748f;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 20%, #1a162b 0%, #0b0a12 100%);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            width: 100%;
+            text-align: center;
+            padding: 18px 0;
+            background: rgba(15, 14, 25, 0.95);
+            border-bottom: 2px solid var(--border-gold);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            color: var(--border-gold);
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(246, 193, 119, 0.4);
+        }
+
+        .subtitle {
+            margin-top: 5px;
+            font-size: 1.1rem;
+            color: var(--accent-cyan);
+        }
+
+        main {
+            width: 90%;
+            max-width: 1100px;
+            margin: 25px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .kiosk-view {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        /* Live Subtitle & Conversation Panel */
+        .live-dialogue-panel {
+            background: rgba(30, 26, 48, 0.95);
+            border: 2px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 24px;
+            width: 100%;
+            max-width: 850px;
+            box-shadow: 0 10px 30px rgba(246, 193, 119, 0.2);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .dialogue-title {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .live-subtitle-box {
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: #ffffff;
+            background: rgba(11, 10, 18, 0.7);
+            border: 1px solid rgba(246, 193, 119, 0.6);
+            border-radius: 10px;
+            padding: 22px 24px;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+            line-height: 1.4;
+        }
+
+        /* Keyboard & Quick Input Section */
+        .input-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--accent-cyan);
+            border-radius: 14px;
+            padding: 22px;
+            width: 100%;
+            max-width: 850px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .input-panel-title {
+            color: var(--border-gold);
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quick-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-quick {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-gold);
+            background: rgba(246, 193, 119, 0.14);
+            color: var(--border-gold);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-quick:hover {
+            background: var(--border-gold);
+            color: #0b0a12;
+            transform: translateY(-2px);
+        }
+
+        .btn-quick.guest:hover {
+            background: var(--accent-cyan);
+            color: #0b0a12;
+            border-color: var(--accent-cyan);
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .text-input-field {
+            flex: 1;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(246, 193, 119, 0.4);
+            background: rgba(11, 10, 18, 0.85);
+            color: #ffffff;
+            font-size: 1.15rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .text-input-field:focus {
+            border-color: var(--border-gold);
+            box-shadow: 0 0 12px rgba(246, 193, 119, 0.3);
+        }
+
+        .btn-submit {
+            padding: 15px 26px;
+            border-radius: 8px;
+            border: none;
+            background: var(--border-gold);
+            color: #0b0a12;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background: #f3b154;
+            transform: translateY(-2px);
+        }
+
+        .input-feedback {
+            font-size: 0.95rem;
+            color: #ebbcba;
+            min-height: 20px;
+            font-style: italic;
+        }
+
+        /* Card Download & QR View Styles */
+        .completed-banner {
+            font-size: 1.5rem;
+            color: var(--border-gold);
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .card-container {
+            background: var(--panel-bg);
+            border: 2px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            width: 100%;
+            max-width: 850px;
+            box-sizing: border-box;
+        }
+
+        .card-container h2 {
+            margin-top: 0;
+            color: var(--border-gold);
+            font-size: 1.4rem;
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(246, 193, 119, 0.4);
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .qr-section {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            max-width: 850px;
+            flex-wrap: wrap;
+        }
+
+        .qr-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--accent-cyan);
+            border-radius: 14px;
+            padding: 22px;
+            width: 290px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .qr-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-gold);
+        }
+
+        .qr-card h3 {
+            margin-top: 0;
+            color: var(--border-gold);
+            font-size: 1.2rem;
+        }
+
+        .qr-card img {
+            width: 200px;
+            height: 200px;
+            background: #fff;
+            padding: 8px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .note-box {
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: rgba(246, 193, 119, 0.12);
+            border: 1px dashed var(--border-gold);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--border-gold);
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6e6a86;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏴‍☠️ AREDN PIRATE MESH STATION</h1>
+        <div class="subtitle">DEF CON 34 — Off-Grid Emergency Data Network Demo</div>
+    </header>
+
+    <main>
+        <!-- ========================================================= -->
+        <!-- VIEW 1: SCRIPT & KEYBOARD INPUT PAGE (Active during idle & dialog) -->
+        <!-- ========================================================= -->
+        <div id="view-script" class="kiosk-view">
+            <!-- 💬 Live Dialogue Subtitle Banner -->
+            <div class="live-dialogue-panel">
+                <div class="dialogue-title">🔊 LIVE AUDIO CAPTION & SUBTITLES</div>
+                <div class="live-subtitle-box" id="live-subtitle">
+                    🏴‍☠️ Pirate Kiosk Ready. Step up to the camera or type below!
+                </div>
+            </div>
+
+            <!-- ⌨️ Participant Keyboard & Quick Choice Input Panel -->
+            <div class="input-panel">
+                <div class="input-panel-title">
+                    ⌨️ NOISY ENVIRONMENT / KEYBOARD INPUT FALLBACK
+                </div>
+                
+                <div class="quick-buttons">
+                    <button class="btn-quick" onclick="submitQuick('yes')">📻 YES, I'M A HAM OPERATOR</button>
+                    <button class="btn-quick guest" onclick="submitQuick('no')">🏴‍☠️ NO, I'M A GUEST</button>
+                </div>
+
+                <div class="input-row">
+                    <input type="text" id="user-input-text" class="text-input-field" placeholder="Type Callsign (e.g. KE6RDK, KM6SLF, W1AW) or Name here..." onkeypress="handleKeyPress(event)">
+                    <button class="btn-submit" onclick="submitTextInput()">SEND ↵</button>
+                </div>
+                <div class="input-feedback" id="input-feedback"></div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: DOWNLOAD CARD & QR CODE PAGE (Active ONLY after dialog completes) -->
+        <!-- ========================================================= -->
+        <div id="view-download" class="kiosk-view" style="display: none;">
+            <div class="completed-banner">🎉 YOUR PIRATE PASS / QSL CARD IS READY!</div>
+            
+            <!-- Participant's Card Container -->
+            <div class="card-container">
+                <h2 id="card-owner-title">📜 YOUR PERSONALIZED CARD</h2>
+                <div class="card-img-wrapper">
+                    <img id="latest-card" src="cards/latest.png" alt="AREDN Pirate Card">
+                </div>
+            </div>
+
+            <!-- Dual QR Code Section -->
+            <div class="qr-section">
+                <div class="qr-card">
+                    <h3>📶 MESH WI-FI ACCESS</h3>
+                    <img src="qr_wifi.png" alt="Wi-Fi QR Code">
+                    <p>SSID: <strong>Defcon34AREDN</strong><br>Pass: <strong>Defcon34AREDN</strong></p>
+                </div>
+
+                <div class="qr-card">
+                    <h3>📥 DOWNLOAD YOUR CARD</h3>
+                    <img src="qr_card.png" alt="Card Download QR Code">
+                    <p>Scan to download your card directly!</p>
+                    <div class="note-box">
+                        ⚠️ <strong>Note:</strong> Long-press or tap <em>"Save Image"</em> to save the card to your phone's photo library.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Pirate Radio Motto: "When all else fails, Amateur Radio Emergency Data Network"
+    </footer>
+
+    <script>
+        var API_BASE = 'http://' + window.location.hostname + ':8000';
+
+        // Send keyboard text input to Kiosk API
+        function sendToKiosk(text) {
+            if (!text || text.trim() === "") return;
+            var feedback = document.getElementById('input-feedback');
+            feedback.innerText = "Sending '" + text + "' to Pirate Station...";
+            
+            fetch(API_BASE + '/api/user_input', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({input_text: text})
+            }).then(function(res) {
+                return res.json();
+            }).then(function(data) {
+                feedback.innerText = "✅ Sent '" + text + "' to Pirate Station!";
+                setTimeout(function() { feedback.innerText = ""; }, 3000);
+            }).catch(function(err) {
+                feedback.innerText = "❌ Connection error.";
+            });
+        }
+
+        function submitQuick(val) {
+            sendToKiosk(val);
+        }
+
+        function submitTextInput() {
+            var inputEl = document.getElementById('user-input-text');
+            var val = inputEl.value;
+            sendToKiosk(val);
+            inputEl.value = "";
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') {
+                submitTextInput();
+            }
+        }
+
+        // Auto-poll state & switch views dynamically based on current_stage
+        setInterval(function() {
+            fetch(API_BASE + '/api/state')
+                .then(function(res) { return res.json(); })
+                .then(function(state) {
+                    // Update Subtitles
+                    if (state.live_subtitle) {
+                        document.getElementById('live-subtitle').innerText = state.live_subtitle;
+                    }
+
+                    var viewScript = document.getElementById('view-script');
+                    var viewDownload = document.getElementById('view-download');
+
+                    // View Switching Logic:
+                    // Show Card Download Page ONLY when stage is "completed"
+                    if (state.current_stage === 'completed') {
+                        viewScript.style.display = 'none';
+                        viewDownload.style.display = 'flex';
+
+                        // Update card image and title
+                        if (state.card_url) {
+                            var fullCardUrl = state.card_url.startsWith('http') ? state.card_url : API_BASE + state.card_url;
+                            document.getElementById('latest-card').src = fullCardUrl + '?t=' + new Date().getTime();
+                        }
+                        if (state.visitor && state.visitor.name) {
+                            document.getElementById('card-owner-title').innerText = "📜 CARD CREATED FOR " + state.visitor.name.toUpperCase();
+                        }
+                    } else {
+                        // Otherwise (idle, greeting, asking_ham, asking_callsign, asking_name)
+                        // Show Script & Input Page, Hide Download Card to preserve privacy!
+                        viewScript.style.display = 'flex';
+                        viewDownload.style.display = 'none';
+                    }
+                }).catch(function(e) {});
+        }, 500);
+    </script>
+</body>
+</html>
