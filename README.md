@@ -24,7 +24,7 @@ An offline, GPU-accelerated AI booth kiosk built for **DEF CON 34**. It features
 * **RAM**: 32 GB+ (512 GB on primary workstation).
 * **OS**: Ubuntu 26.04 LTS (or compatible Linux distribution).
 * **Audio Hardware**: Anker PowerConf S3 USB conference speakerphone (`plughw:S3,0`) or IP camera audio input.
-* **Camera**: RTSP/HTTP IP Camera (e.g. `http://192.168.8.134:8080/video`).
+* **Camera**: RTSP/HTTP IP Camera (e.g. `http://192.168.8.134:8080/video`). Can be adapted to use USB camera.
 * **Display**: Station kiosk monitor/TV.
 
 ---
