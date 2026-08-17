@@ -20,7 +20,7 @@ An offline, GPU-accelerated AI booth kiosk built for **DEF CON 34**. It features
 
 ## 🏗️ Hardware Requirements
 
-* **GPU**: NVIDIA RTX A5000 (24 GB VRAM recommended, CUDA 12 support).
+* **GPU**: NVIDIA RTX A5000 (24 GB VRAM recommended, with smaller models should work with 10 or 12, CUDA 12 support).
 * **RAM**: 32 GB+ (512 GB on primary workstation).
 * **OS**: Ubuntu 26.04 LTS (or compatible Linux distribution).
 * **Audio Hardware**: Anker PowerConf S3 USB conference speakerphone (`plughw:S3,0`) or IP camera audio input.
